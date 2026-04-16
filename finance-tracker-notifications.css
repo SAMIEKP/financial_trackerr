@@ -1,0 +1,436 @@
+/* ==========================================
+   FINANCIAL TRACKER - NOTIFICATIONS STYLES
+   ========================================== */
+
+/* Notification Badge */
+.notif-dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    background: var(--coral);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+    animation: badgePop 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes badgePop {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Notifications List */
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+/* Notification Item */
+.notification-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    animation: slideInLeft 0.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.notification-item:nth-child(1) { animation-delay: 0.05s; }
+.notification-item:nth-child(2) { animation-delay: 0.1s; }
+.notification-item:nth-child(3) { animation-delay: 0.15s; }
+.notification-item:nth-child(4) { animation-delay: 0.2s; }
+.notification-item:nth-child(5) { animation-delay: 0.25s; }
+
+.notification-item:hover {
+    border-color: var(--blue);
+    box-shadow: var(--shadow-md);
+    transform: translateX(4px);
+}
+
+.notification-item.unread {
+    background: var(--blue-light);
+    border-left: 4px solid var(--blue);
+}
+
+.notification-item.read {
+    opacity: 0.7;
+}
+
+/* Notification Icon */
+.notification-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.notification-item:hover .notification-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Notification Content */
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.notification-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+}
+
+.notification-time {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.notification-message {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* Notification Actions */
+.notification-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.notification-action-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.notification-action-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: var(--blue-light);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Notification Filters */
+.notification-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--surface-2);
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border);
+}
+
+.notification-filter-btn {
+    padding: 8px 16px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    border-radius: var(--radius-xs);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.notification-filter-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: var(--blue-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.notification-filter-btn.active {
+    background: var(--blue);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Enhanced Icon Sizes */
+.ui-icon {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 6px;
+    opacity: 0.9;
+    vertical-align: -3px;
+    flex-shrink: 0;
+    color: currentColor;
+}
+
+.icon-btn .ui-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 0;
+}
+
+.sidebar .nav-btn .ui-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 0;
+    opacity: 0.95;
+    vertical-align: 0;
+}
+
+/* Enhanced Button Interactivity */
+.add-btn,
+.secondary-btn,
+.ghost-btn,
+.nav-btn,
+.type-btn {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Ripple Effect */
+.add-btn::after,
+.secondary-btn::after,
+.ghost-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+    pointer-events: none;
+}
+
+.add-btn:active::after,
+.secondary-btn:active::after,
+.ghost-btn:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* Button Hover Lift */
+.add-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Button Active Press */
+.add-btn:active,
+.secondary-btn:active,
+.ghost-btn:active,
+.nav-btn:active {
+    transform: translateY(-1px) scale(0.98);
+    transition: all 0.1s ease;
+}
+
+/* Enhanced Focus States */
+.add-btn:focus-visible,
+.secondary-btn:focus-visible,
+.ghost-btn:focus-visible,
+.nav-btn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+/* Ghost Button Enhancements */
+.ghost-btn {
+    position: relative;
+    transition: var(--transition);
+}
+
+.ghost-btn:hover {
+    background: var(--surface-2);
+    transform: scale(1.05);
+}
+
+.ghost-btn:active {
+    transform: scale(0.95);
+}
+
+/* Nav Button Enhancements */
+.nav-btn {
+    position: relative;
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background: var(--blue);
+    border-radius: 2px;
+    transition: height 0.3s ease;
+}
+
+.nav-btn:hover::before,
+.nav-btn.active::before {
+    height: 60%;
+}
+
+/* Quick Action Buttons */
+.quick-actions .secondary-btn {
+    transition: var(--transition);
+}
+
+.quick-actions .secondary-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Type Toggle Buttons */
+.type-btn {
+    transition: var(--transition);
+    position: relative;
+}
+
+.type-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: currentColor;
+    transition: width 0.3s ease;
+}
+
+.type-btn:hover::after,
+.type-btn.active-income::after,
+.type-btn.active-expense::after {
+    width: 60%;
+}
+
+/* Settings Buttons Grid */
+.settings-buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+/* Enhanced Card Headers */
+.card-head {
+    margin-bottom: 16px;
+}
+
+.card-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+/* Better Spacing */
+.quick-actions {
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* Responsive Notifications */
+@media (max-width: 760px) {
+    .notification-item {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .notification-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+    
+    .notification-filters {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 12px;
+    }
+    
+    .notification-filter-btn {
+        flex-shrink: 0;
+    }
+}
+
+/* Keyboard Shortcuts List */
+.shortcuts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.shortcut-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.shortcut-item:hover {
+    border-color: var(--blue);
+    background: var(--blue-light);
+    transform: translateX(4px);
+}
+
+.keyboard-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}

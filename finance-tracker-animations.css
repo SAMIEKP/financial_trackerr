@@ -1,0 +1,703 @@
+/* ==========================================
+   FINANCIAL TRACKER - MODERN ANIMATIONS
+   ========================================== */
+
+/* Page Transitions */
+.page {
+    animation: pageSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+@keyframes pageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Card Entrance Animations */
+.card {
+    animation: cardFadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.2s; }
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero Section Animation */
+.hero {
+    animation: heroEntrance 0.8s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Hero Amount Counter Effect */
+.hero-amount {
+    animation: countUp 1s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button Click Feedback */
+.add-btn:active,
+.secondary-btn:active,
+.ghost-btn:active,
+.nav-btn:active {
+    animation: buttonPress 0.15s ease;
+}
+
+@keyframes buttonPress {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* Enhanced Button Hover */
+.add-btn::before,
+.secondary-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.add-btn:hover::before,
+.secondary-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.add-btn,
+.secondary-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Loading Skeleton Enhanced */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.tx-skeleton {
+    animation: shimmer 1.5s infinite linear;
+    background: linear-gradient(
+        90deg,
+        var(--surface-2) 0%,
+        var(--surface-3) 50%,
+        var(--surface-2) 100%
+    );
+    background-size: 200% 100%;
+}
+
+/* Transaction Item Entrance */
+.tx-item {
+    animation: txSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.tx-item:nth-child(1) { animation-delay: 0.05s; }
+.tx-item:nth-child(2) { animation-delay: 0.1s; }
+.tx-item:nth-child(3) { animation-delay: 0.15s; }
+.tx-item:nth-child(4) { animation-delay: 0.2s; }
+.tx-item:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes txSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Category Row Animation */
+.cat-row {
+    animation: catFadeIn 0.4s ease backwards;
+}
+
+.cat-row:nth-child(1) { animation-delay: 0.05s; }
+.cat-row:nth-child(2) { animation-delay: 0.1s; }
+.cat-row:nth-child(3) { animation-delay: 0.15s; }
+
+@keyframes catFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Progress Bar Fill Animation */
+.bar-fill,
+.budget-fill {
+    animation: progressFill 1s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+@keyframes progressFill {
+    from {
+        width: 0 !important;
+    }
+}
+
+/* Goal Ring Animation */
+.goal-ring {
+    animation: ringRotate 1.2s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+@keyframes ringRotate {
+    from {
+        transform: rotate(-90deg) scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: rotate(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Notification Badge Pulse */
+.notif-dot {
+    animation: notifPulse 2s ease-in-out infinite;
+}
+
+@keyframes notifPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 0.7;
+    }
+}
+
+/* Logo Dot Pulse Enhanced */
+.logo-dot {
+    animation: logoPulse 2s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px 10px rgba(59, 130, 246, 0);
+    }
+}
+
+/* Glow Effects */
+.hero-glow {
+    animation: glowPulse 4s ease-in-out infinite;
+}
+
+.hero-glow-2 {
+    animation: glowPulse 4s ease-in-out infinite 2s;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        opacity: 0.1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.15;
+        transform: scale(1.05);
+    }
+}
+
+/* Toast Notification Slide */
+.toast {
+    animation: toastSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.toast.removing {
+    animation: toastSlideOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes toastSlideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+}
+
+/* Modal Backdrop Fade */
+.modal-backdrop.open {
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-card {
+    animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Chart Container Animation */
+.chart-wrap,
+.mini-chart-wrap {
+    animation: chartFadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s backwards;
+}
+
+@keyframes chartFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Alert Item Slide */
+.alert-item {
+    animation: alertSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.alert-item:nth-child(1) { animation-delay: 0.1s; }
+.alert-item:nth-child(2) { animation-delay: 0.2s; }
+.alert-item:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes alertSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Heatmap Cell Animation */
+.heat-cell {
+    animation: heatCellPop 0.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.heat-cell:nth-child(1) { animation-delay: 0.05s; }
+.heat-cell:nth-child(2) { animation-delay: 0.1s; }
+.heat-cell:nth-child(3) { animation-delay: 0.15s; }
+.heat-cell:nth-child(4) { animation-delay: 0.2s; }
+.heat-cell:nth-child(5) { animation-delay: 0.25s; }
+.heat-cell:nth-child(6) { animation-delay: 0.3s; }
+.heat-cell:nth-child(7) { animation-delay: 0.35s; }
+
+@keyframes heatCellPop {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Stat Pill Animation */
+.stat-pill {
+    animation: statPillIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.stat-pill:nth-child(1) { animation-delay: 0.2s; }
+.stat-pill:nth-child(2) { animation-delay: 0.3s; }
+.stat-pill:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes statPillIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Input Focus Animation */
+.field input:focus,
+.field select:focus {
+    animation: inputFocus 0.3s ease;
+}
+
+@keyframes inputFocus {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.01);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Delete Button Shake on Hover */
+.tx-delete:hover {
+    animation: deleteShake 0.4s ease;
+}
+
+@keyframes deleteShake {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+/* Edit Button Bounce */
+.tx-edit:hover {
+    animation: editBounce 0.4s ease;
+}
+
+@keyframes editBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Badge Pop Animation */
+.tx-badge {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tx-item:hover .tx-badge {
+    animation: badgePop 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes badgePop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15) rotate(5deg); }
+    100% { transform: scale(1.05); }
+}
+
+/* Smooth Number Updates */
+.stat-value,
+.hero-amount,
+.tx-amt {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-value.updating,
+.hero-amount.updating {
+    animation: numberFlash 0.5s ease;
+}
+
+@keyframes numberFlash {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* Sidebar Navigation Animation */
+.sidebar .nav-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar .nav-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--blue);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-50%);
+}
+
+.sidebar .nav-btn:hover::after {
+    width: 80%;
+}
+
+/* Search Input Animation */
+.search-wrap {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-wrap:focus-within {
+    animation: searchExpand 0.3s ease;
+}
+
+@keyframes searchExpand {
+    from {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Filter Row Animation */
+.filter-row select,
+.filter-row input {
+    animation: filterFadeIn 0.4s ease backwards;
+}
+
+.filter-row select:nth-child(1),
+.filter-row input:nth-child(1) { animation-delay: 0.05s; }
+.filter-row select:nth-child(2),
+.filter-row input:nth-child(2) { animation-delay: 0.1s; }
+.filter-row select:nth-child(3),
+.filter-row input:nth-child(3) { animation-delay: 0.15s; }
+.filter-row select:nth-child(4),
+.filter-row input:nth-child(4) { animation-delay: 0.2s; }
+
+@keyframes filterFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Quick Actions Button Stagger */
+.quick-actions .secondary-btn {
+    animation: quickActionIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.quick-actions .secondary-btn:nth-child(1) { animation-delay: 0.05s; }
+.quick-actions .secondary-btn:nth-child(2) { animation-delay: 0.1s; }
+.quick-actions .secondary-btn:nth-child(3) { animation-delay: 0.15s; }
+.quick-actions .secondary-btn:nth-child(4) { animation-delay: 0.2s; }
+.quick-actions .secondary-btn:nth-child(5) { animation-delay: 0.25s; }
+.quick-actions .secondary-btn:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes quickActionIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Empty State Animation */
+.empty {
+    animation: emptyFadeIn 0.6s ease backwards;
+}
+
+@keyframes emptyFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Scroll Reveal Effect */
+.tx-list {
+    scroll-behavior: smooth;
+}
+
+/* Avatar Chip Animation */
+.avatar-chip {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.avatar-chip:hover {
+    animation: avatarPop 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes avatarPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1) rotate(5deg); }
+    100% { transform: scale(1.05); }
+}
+
+/* Month Tag Animation */
+.month-tag {
+    animation: monthTagFade 0.5s ease backwards;
+}
+
+@keyframes monthTagFade {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Sync Status Pulse */
+.sync-status {
+    position: relative;
+}
+
+.sync-status::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    margin-right: 6px;
+    animation: syncPulse 2s ease-in-out infinite;
+}
+
+@keyframes syncPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+}
+
+/* Success/Error State Animations */
+.toast.success {
+    animation: toastSuccess 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toast.error {
+    animation: toastError 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes toastSuccess {
+    0% { transform: translateX(100px) scale(0.8); }
+    60% { transform: translateX(-5px) scale(1.02); }
+    100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes toastError {
+    0% { transform: translateX(100px); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+/* Loading Spinner */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Gradient Flow Animation */
+@keyframes gradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Apply gradient flow to hero */
+.hero {
+    background-size: 200% 200%;
+    animation: gradientFlow 8s ease infinite, heroEntrance 0.8s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
