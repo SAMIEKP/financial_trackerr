@@ -276,7 +276,3 @@ Change PORT in `.env` file
 ## 📄 License
 
 MIT
-
-## 👨‍💻 Author
-
-BLACKBOXAI
